@@ -1,0 +1,101 @@
+/* Abertura: fundo gradiente → logo no centro desce para baixo → elementos entram animados.
+   Tudo é posicionado num palco quadrado medido em "unidades de 1080" (como a arte original). */
+.intro {
+  position: fixed; inset: 0; z-index: 50;
+  background: linear-gradient(180deg, #12A8F5 0%, #2D93EA 55%, #5B72DA 100%);
+  display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  animation: in-bg .5s ease-out both;
+  transition: opacity .55s ease, transform .55s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.intro-stage {
+  --s: min(100vw, 100vh);
+  --u: calc(var(--s) / 1080);
+  position: absolute; width: var(--s); height: var(--s);
+  left: calc(50% - var(--s) / 2); top: calc(50% - var(--s) / 2);   /* centraliza mesmo quando é maior que a tela */
+}
+@supports (height: 100dvh) { .intro-stage { --s: min(100vw, 100dvh); } }
+/* Celular em pé: palco um pouco maior que a largura (só sobra espaço vazio nas laterais da arte) */
+@media (max-aspect-ratio: 4/5) { .intro-stage { --s: min(106vw, 100vh); } }
+.intro-stage > * { position: absolute; }
+
+/* Logo: posição final embaixo; a animação começa no centro, maior */
+.in-logo {
+  width: calc(var(--u) * 210); left: calc(var(--u) * 220); top: calc(var(--u) * 893);
+  --lx: calc(var(--u) * 215); --ly: calc(var(--u) * -390);   /* distância até o centro do palco */
+  animation: in-logo 2.7s cubic-bezier(.45,0,.2,1) .25s both;
+}
+@keyframes in-logo {
+  0%   { opacity: 0; transform: translate(var(--lx), var(--ly)) scale(1.4); }
+  16%  { opacity: 1; transform: translate(var(--lx), var(--ly)) scale(2.5); }
+  24%  { transform: translate(var(--lx), var(--ly)) scale(2.25); }
+  58%  { transform: translate(var(--lx), var(--ly)) scale(2.25); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+.in-blob {
+  left: calc(var(--u) * 640); top: calc(var(--u) * 186);
+  width: calc(var(--u) * 440); height: calc(var(--u) * 820);
+  transform-origin: 70% 60%;
+  animation: in-pop .7s cubic-bezier(.2,1.5,.4,1) 2.85s both;
+}
+.in-cat {
+  left: calc(var(--u) * 405); top: calc(var(--u) * 210);
+  width: calc(var(--u) * 745); height: calc(var(--u) * 955); object-fit: contain; object-position: bottom;
+  animation: in-cat .9s cubic-bezier(.2,1.3,.4,1) 3.1s both;
+}
+.in-vocal {
+  left: calc(var(--u) * 205); top: calc(var(--u) * 190); width: calc(var(--u) * 320); text-align: center;
+  font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; color: #111;
+  font-size: calc(var(--u) * 78); letter-spacing: calc(var(--u) * 9); line-height: 1;
+  animation: in-drop .6s cubic-bezier(.2,1.5,.4,1) 3.45s both;
+}
+.in-training {
+  left: calc(var(--u) * 92); top: calc(var(--u) * 255);
+  font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; color: #111;
+  font-size: calc(var(--u) * 182); line-height: 1; letter-spacing: calc(var(--u) * -3);
+  animation: in-zoom .7s cubic-bezier(.2,1.6,.4,1) 3.65s both;
+}
+.in-pill {
+  left: calc(var(--u) * 92); top: calc(var(--u) * 425);
+  width: calc(var(--u) * 540); height: calc(var(--u) * 106);
+  background: #F22F8B; border-radius: calc(var(--u) * 22);
+  display: grid; place-items: center; transform: rotate(-4deg);
+  animation: in-swing .8s cubic-bezier(.2,1.5,.4,1) 4.05s both, in-pulse-tilt 1.4s ease-in-out 4.9s infinite;
+}
+.in-pill span {
+  font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; color: #fff;
+  font-size: calc(var(--u) * 50); white-space: nowrap;
+}
+.in-star {
+  color: #FFD23F; font-size: calc(var(--u) * 54); line-height: 1;
+  animation: in-fade .4s ease-out both, in-twinkle 1.6s ease-in-out infinite;
+}
+.in-star.s1 { left: calc(var(--u) * 600); top: calc(var(--u) * 395); animation-delay: 4.5s, 4.6s; }
+.in-star.s2 { left: calc(var(--u) * 60);  top: calc(var(--u) * 515); font-size: calc(var(--u) * 40); animation-delay: 4.7s, 4.9s; }
+.in-star.s3 { left: calc(var(--u) * 545); top: calc(var(--u) * 170); font-size: calc(var(--u) * 44); animation-delay: 4.9s, 5.2s; }
+.in-star.s4 { left: calc(var(--u) * 140); top: calc(var(--u) * 140); font-size: calc(var(--u) * 36); animation-delay: 5.1s, 5.4s; }
+.in-star.s5 { left: calc(var(--u) * 455); top: calc(var(--u) * 610); font-size: calc(var(--u) * 48); animation-delay: 5.3s, 5.7s; }
+
+@keyframes in-bg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes in-pop { 0% { opacity: 0; transform: scale(0) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes in-cat { 0% { opacity: 0; transform: translateY(45%) scale(.85); } 100% { opacity: 1; transform: none; } }
+@keyframes in-drop { 0% { opacity: 0; transform: translateY(-140%); } 100% { opacity: 1; transform: none; } }
+@keyframes in-zoom { 0% { opacity: 0; transform: scale(.2); } 100% { opacity: 1; transform: none; } }
+@keyframes in-swing { 0% { opacity: 0; transform: rotate(-30deg) scale(.4) translateX(-30%); } 100% { opacity: 1; transform: rotate(-4deg); } }
+@keyframes in-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes in-show { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes in-twinkle { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.35) rotate(18deg); } }
+@keyframes in-pulse-tilt { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.06); } }
+@keyframes in-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro *, .intro { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+
+/* Celular em pé: logo centralizado embaixo e gato um pouco mais à esquerda */
+@media (max-aspect-ratio: 4/5) {
+  .in-logo { left: calc(var(--u) * 435); top: calc(var(--u) * 1215); --lx: 0px; --ly: calc(var(--u) * -711); }
+  .in-cat { left: calc(var(--u) * 265); }
+}

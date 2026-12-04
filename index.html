@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocal Training · Musical Kids</title>
+<meta name="theme-color" content="#12A8F5">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/intro.css">
+</head>
+<body>
+
+<!-- Abertura -->
+<div id="intro" class="intro" role="button" aria-label="Toque para começar">
+  <div class="intro-stage">
+    <svg class="in-blob" viewBox="0 0 440 820" aria-hidden="true">
+      <defs>
+        <linearGradient id="blobGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FD6011"/>
+          <stop offset="1" stop-color="#E9577A"/>
+        </linearGradient>
+      </defs>
+      <path d="M190 12 C310 -12 436 56 440 196 L440 806 C336 832 170 806 116 706 C58 594 4 478 42 336 C78 198 84 34 190 12 Z" fill="url(#blobGrad)"/>
+    </svg>
+    <img class="in-cat" src="img/gato-feliz.png" alt="Gato siamês comemorando">
+    <div class="in-vocal">Vocal</div>
+    <div class="in-training">training</div>
+    <div class="in-pill"><span>toque para começar</span></div>
+    <span class="in-star s1">★</span><span class="in-star s2">★</span><span class="in-star s3">★</span><span class="in-star s4">★</span><span class="in-star s5">★</span>
+    <img class="in-logo" src="img/logo-musical-kids-branco-hd.png" alt="Musical Kids">
+  </div>
+</div>
+
+<!-- Início: capítulos -->
+<main id="home" class="screen">
+  <header class="home-head">
+    <div class="cat" data-mood="happy"></div>
+    <div class="home-title">
+      <small>Musical Kids</small>
+      <h1>Vocal Training</h1>
+      <p>Ouça o piano, cante e ganhe estrelas!</p>
+    </div>
+    <div class="home-side">
+      <div class="total"><span>★</span> <b id="total-stars">0</b></div>
+      <button id="open-settings" class="icon-btn" aria-label="Ajustes">⚙︎</button>
+    </div>
+  </header>
+  <div id="chapters" class="chapters"></div>
+</main>
+
+<!-- Exercício -->
+<section id="play" class="screen hidden">
+  <div class="topbar">
+    <button id="back" class="icon-btn" aria-label="Voltar">←</button>
+    <div class="tt"><small id="ex-where"></small><b id="ex-title"></b></div>
+    <div id="ex-best" class="stars"></div>
+  </div>
+  <div class="coach">
+    <div id="coach-cat" class="cat" data-mood="idle"></div>
+    <div id="bubble" class="bubble"></div>
+  </div>
+  <div class="stage"><canvas id="roll"></canvas></div>
+  <div id="keys" class="keys"></div>
+  <div class="actions"><button id="go" class="btn-go">▶ Começar</button></div>
+</section>
+
+<!-- Resultado -->
+<div id="result" class="overlay hidden">
+  <div class="card">
+    <div id="res-cat" class="cat" data-mood="happy"></div>
+    <div class="big-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <h2 id="res-title"></h2>
+    <div class="res-btns">
+      <button id="res-list" class="btn-ghost">Capítulos</button>
+      <button id="res-again" class="btn-ghost">↻ De novo</button>
+      <button id="res-next" class="btn-go">Próximo ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajustes -->
+<div id="settings" class="overlay hidden">
+  <div class="card settings">
+    <h2>Ajustes</h2>
+    <div class="row">
+      <button id="mic-test" class="btn-ghost">🎤 Testar microfone</button>
+      <span id="mic-read" class="mic-read">—</span>
+    </div>
+    <div class="meter"><div id="mic-level"></div></div>
+    <div class="row clap-test"><button class="btn-ghost" data-clap="5">🏆 Ouvir som das estrelas</button></div>
+    <label class="row check"><input type="checkbox" id="teacher"> Modo professor: liberar todos os exercícios</label>
+    <div class="row"><button id="reset" class="btn-ghost danger">Apagar estrelas deste aparelho</button></div>
+    <p class="note">A voz é analisada só neste aparelho. Nada é gravado ou enviado.</p>
+    <div class="res-btns"><button id="close-settings" class="btn-go">Pronto</button></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/cat.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pitch.js"></script>
+<script src="js/roll.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
