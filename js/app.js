@@ -349,7 +349,16 @@
   show("home");
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    // Quando chega uma versão nova do app, recarrega uma vez sozinho para mostrar a novidade.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      const onHome = !document.getElementById("home").classList.contains("hidden");   // nunca interrompe um exercício
+      if (hadController && !reloaded && onHome) { reloaded = true; location.reload(); }
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then(reg => { reg.update(); document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update(); }); })
+      .catch(() => {});
   }
 })();
 
