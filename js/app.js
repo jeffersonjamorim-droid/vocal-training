@@ -54,8 +54,30 @@
 
   $("#chapters").addEventListener("click", e => {
     const b = e.target.closest(".ex");
-    if (b && !b.disabled) openExercise(+b.dataset.k);
+    if (b && !b.disabled) { const k = +b.dataset.k; openExercise(k); chapterSplash(LIST[k].ci); }
   });
+
+  // ---------- Tela "Capítulo N" ----------
+  let splashTimer = null;
+  function chapterSplash(ci) {
+    const el = $("#chap-intro");
+    $("#ci-num").textContent = ci + 1;
+    el.classList.remove("hidden", "leaving");
+    void el.offsetWidth;                      // reinicia as animações
+    el.classList.add("run");
+    try { const t = Sound.now() + 0.35; [60, 64, 67].forEach((m, i) => Sound.piano(m, t + i * 0.12, 0.7)); } catch (e) {}
+    clearTimeout(splashTimer);
+    splashTimer = setTimeout(hideSplash, 2600);
+  }
+  function hideSplash() {
+    clearTimeout(splashTimer);
+    const el = $("#chap-intro");
+    if (el.classList.contains("hidden")) return;
+    el.classList.add("leaving");
+    setTimeout(() => el.classList.add("hidden"), 450);
+    el.classList.remove("run");
+  }
+  $("#chap-intro").addEventListener("click", hideSplash);
 
   function show(id) {
     for (const s of document.querySelectorAll(".screen")) s.classList.toggle("hidden", s.id !== id);
@@ -266,7 +288,12 @@
   $("#back").addEventListener("click", () => { stopRun(); renderHome(); show("home"); });
   $("#res-again").addEventListener("click", () => { $("#result").classList.add("hidden"); openExercise(cur.k); startRun(); });
   $("#res-list").addEventListener("click", () => { $("#result").classList.add("hidden"); stopRun(); renderHome(); show("home"); });
-  $("#res-next").addEventListener("click", () => { $("#result").classList.add("hidden"); openExercise(cur.k + 1); });
+  $("#res-next").addEventListener("click", () => {
+    $("#result").classList.add("hidden");
+    const k = cur.k + 1, newChapter = LIST[k].ci !== LIST[cur.k].ci;
+    openExercise(k);
+    if (newChapter) chapterSplash(LIST[k].ci);
+  });
 
   window.addEventListener("resize", () => { if (cur && !cur.running) drawFrame(cur.now); });
 
