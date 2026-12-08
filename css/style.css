@@ -15,7 +15,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 button:disabled { cursor: default; }
 .hidden { display: none !important; }
 
-/* ---------- Mascote (garotinha) ---------- */
+/* ---------- Mascote (passarinho) ---------- */
 .cat { position: relative; }
 .cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; transform-origin: 50% 90%; }
 .cat .cat-happy { display: none; }
@@ -153,8 +153,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .mascot.locked img { filter: brightness(0); opacity: .35; }
 .mascot.locked { cursor: default; }
 
-/* Garotinha de corpo inteiro: caixas mais altas que largas */
-.home-head .cat { width: 84px; height: 150px; }
-.coach .cat { width: 52px; height: 110px; }
-.card .cat { width: 150px; height: 230px; }
-@media (max-width: 560px) { .coach .cat { width: 38px; height: 82px; } .home-head .cat { width: 70px; height: 128px; } }
+/* Passarinho: um pouco mais alto que largo (proporção ~2:3) */
+.home-head .cat { width: 100px; height: 140px; }
+.coach .cat { width: 72px; height: 104px; }
+.card .cat { width: 160px; height: 220px; }
+@media (max-width: 560px) { .coach .cat { width: 54px; height: 78px; } .home-head .cat { width: 84px; height: 118px; } }
