@@ -128,3 +128,43 @@
 }
 .chap-intro.run .ci-pill { animation: in-swing .7s cubic-bezier(.2,1.5,.4,1) .1s both; }
 .chap-intro.run .ci-num { animation: in-zoom .7s cubic-bezier(.2,1.6,.4,1) .45s both; }
+
+/* ---------- Mascote desbloqueado: raios em 2 laranjas, silhueta → revela com nome ---------- */
+.reward {
+  position: fixed; inset: 0; z-index: 45; overflow: hidden; cursor: pointer;
+  background: #FD6011; -webkit-tap-highlight-color: transparent;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.reward.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.rw-rays {
+  position: absolute; left: 50%; top: 52%; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax;
+  background: repeating-conic-gradient(from 0deg, #FD6011 0deg 9deg, #FF7B33 9deg 18deg);
+  animation: rw-spin 40s linear infinite;
+}
+@keyframes rw-spin { to { transform: rotate(360deg); } }
+.rw-box {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3vh; padding: calc(4vh + env(safe-area-inset-top)) 20px calc(4vh + env(safe-area-inset-bottom));
+}
+.rw-pill {
+  background: #fff; color: #FD6011; border-radius: 999px; padding: 1.4vh 7vmin;
+  font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; font-size: clamp(1.6rem, 6vmin, 3rem);
+  box-shadow: 0 6px 0 rgba(0,0,0,.08);
+}
+.rw-pic { height: 46vh; width: 88vw; max-width: 640px; }
+.rw-pic img { width: 100%; height: 100%; object-fit: contain; display: block; filter: brightness(0) opacity(.82); transition: filter .7s ease; }
+.rw-name {
+  font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; color: #fff; line-height: 1;
+  font-size: clamp(2.4rem, 10vmin, 5rem); text-shadow: 0 4px 0 rgba(0,0,0,.12);
+  opacity: 0; transform: scale(.4);
+}
+.rw-hint { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; color: #fff; font-size: clamp(1.1rem, 4.4vmin, 1.8rem); }
+.reward.run .rw-pill { animation: in-swing .7s cubic-bezier(.2,1.5,.4,1) .1s both; }
+.reward.run .rw-pic img { animation: rw-float 2.4s ease-in-out .9s infinite; }
+.reward.run .rw-pic { animation: in-zoom .7s cubic-bezier(.2,1.6,.4,1) .35s both; }
+.reward.run .rw-hint { animation: in-fade .5s ease-out 1s both, in-pulse 1.4s ease-in-out 1.6s infinite; }
+.reward.revealed .rw-pic img { filter: none; }
+.reward.revealed .rw-pic { animation: rw-pop .6s cubic-bezier(.2,1.6,.4,1) both; }
+.reward.revealed .rw-name { animation: in-zoom .6s cubic-bezier(.2,1.6,.4,1) .25s both; }
+@keyframes rw-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5%); } }
+@keyframes rw-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }

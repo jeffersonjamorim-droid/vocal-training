@@ -12,6 +12,7 @@
   let save;
   try { save = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { save = {}; }
   save.best = save.best || {};
+  save.mascots = save.mascots || [];
   const persist = () => localStorage.setItem(KEY, JSON.stringify(save));
 
   const LIST = [];
@@ -29,6 +30,7 @@
   }
 
   function renderHome() {
+    renderMascots();
     const total = LIST.reduce((a, _, k) => a + best(k), 0);
     $("#total-stars").textContent = `${total} / ${LIST.length * 5}`;
     let html = "";
@@ -55,6 +57,54 @@
   $("#chapters").addEventListener("click", e => {
     const b = e.target.closest(".ex");
     if (b && !b.disabled) { const k = +b.dataset.k; openExercise(k); chapterSplash(LIST[k].ci); }
+  });
+
+  // ---------- Mascotes bônus ----------
+  const chapterDone = ci => LIST.every((it, k) => it.ci !== ci || best(k) >= UNLOCK);
+  function newMascot(ci) {
+    const m = MASCOTS.find(m => m.chapter === ci + 1);
+    if (!m || save.mascots.includes(m.id) || !chapterDone(ci)) return null;
+    save.mascots.push(m.id); persist();
+    return m;
+  }
+  function renderMascots() {
+    $("#mascots").innerHTML = MASCOTS.map(m => {
+      const have = save.mascots.includes(m.id);
+      return `<button class="mascot ${have ? "have" : "locked"}" data-m="${m.id}" ${have ? "" : "disabled"}>
+        <img src="img/mascotes/${m.id}.png" alt="">
+        <span>${have ? m.name : `Cap. ${m.chapter}`}</span></button>`;
+    }).join("");
+  }
+  $("#mascots").addEventListener("click", e => {
+    const b = e.target.closest(".mascot.have");
+    if (b) showReward(MASCOTS.find(m => m.id === b.dataset.m), false);
+  });
+
+  let rwStep = 0;
+  function showReward(m, isNew) {
+    const el = $("#reward");
+    $("#rw-img").src = `img/mascotes/${m.id}.png`;
+    $("#rw-name").textContent = m.name;
+    $(".rw-pill").textContent = isNew ? "Mascote novo!" : "Meu mascote";
+    el.classList.remove("hidden", "revealed", "leaving");
+    void el.offsetWidth;
+    el.classList.add("run");
+    if (isNew) { rwStep = 1; $("#rw-hint").textContent = "Toque para descobrir"; }
+    else { rwStep = 2; el.classList.add("revealed"); $("#rw-hint").textContent = "Toque para voltar"; }
+  }
+  $("#reward").addEventListener("click", () => {
+    const el = $("#reward");
+    if (rwStep === 1) {
+      rwStep = 2;
+      el.classList.add("revealed");
+      $("#rw-hint").textContent = "Toque para continuar";
+      Sound.applause(5);
+    } else if (rwStep === 2) {
+      rwStep = 0;
+      el.classList.add("leaving");
+      setTimeout(() => { el.classList.add("hidden"); el.classList.remove("run", "revealed"); }, 450);
+      renderMascots();
+    }
   });
 
   // ---------- Tela "Capítulo N" ----------
@@ -260,6 +310,7 @@
     const stars = starsFor(results);
     const isNewBest = stars > best(k);
     if (isNewBest) { save.best[LIST[k].id] = stars; persist(); }
+    const prize = newMascot(LIST[k].ci);   // completou um capítulo par? ganha mascote
     $("#ex-best").innerHTML = starsHTML(best(k));
 
     const ov = $("#result");
@@ -279,6 +330,7 @@
         if (i === stars - 1) Sound.applause(stars);   // som de vitória quando acende a última estrela
       }, 450 + i * 750);
     }
+    if (prize) setTimeout(() => showReward(prize, true), 450 + stars * 750 + 1300);
     setCoach(stars >= 3 ? "happy" : "idle", stars >= 3 ? "Você conseguiu! 🎉" : "Vamos tentar de novo? 💪");
     $("#go").disabled = false;
     $("#go").textContent = "↻ Cantar de novo";

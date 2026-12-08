@@ -69,3 +69,12 @@ function parseNotes(str) {
 
 const PITCH_NAMES = ["Dó", "Dó#", "Ré", "Ré#", "Mi", "Fá", "Fá#", "Sol", "Sol#", "Lá", "Lá#", "Si"];
 function midiName(m) { return PITCH_NAMES[((Math.round(m) % 12) + 12) % 12]; }
+
+// Mascotes bônus: um novo a cada 2 capítulos completos (todos os exercícios com 3+ estrelas).
+const MASCOTS = [
+  { id: "ladygaga", name: "Lady Gaga", kind: "gatinha siamesa", chapter: 2 },
+  { id: "jimmy",    name: "Jimmy",     kind: "border collie",   chapter: 4 },
+  { id: "branca",   name: "Branca",    kind: "gatinha branca",  chapter: 6 },
+  { id: "amora",    name: "Amora",     kind: "pug",             chapter: 8 },
+  { id: "ramona",   name: "Ramona",    kind: "american bully",  chapter: 10 },
+];
