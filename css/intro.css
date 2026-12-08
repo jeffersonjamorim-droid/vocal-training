@@ -41,8 +41,8 @@
   animation: in-pop .7s cubic-bezier(.2,1.5,.4,1) 2.85s both;
 }
 .in-cat {
-  left: calc(var(--u) * 405); top: calc(var(--u) * 210);
-  width: calc(var(--u) * 745); height: calc(var(--u) * 955); object-fit: contain; object-position: bottom;
+  left: calc(var(--u) * 430); top: calc(var(--u) * 120);
+  width: calc(var(--u) * 700); height: calc(var(--u) * 940); object-fit: contain; object-position: bottom;
   animation: in-cat .9s cubic-bezier(.2,1.3,.4,1) 3.1s both;
 }
 .in-vocal {
@@ -96,8 +96,8 @@
 
 /* Celular em pé: logo centralizado embaixo e mascote um pouco mais à esquerda */
 @media (max-aspect-ratio: 4/5) {
-  .in-logo { left: calc(var(--u) * 435); top: calc(var(--u) * 1300); --lx: 0px; --ly: calc(var(--u) * -796); }
-  .in-cat { left: calc(var(--u) * 330); top: calc(var(--u) * 560); height: calc(var(--u) * 720); }
+  .in-logo { left: calc(var(--u) * 435); top: calc(var(--u) * 1450); --lx: 0px; --ly: calc(var(--u) * -946); }
+  .in-cat { left: calc(var(--u) * 300); top: calc(var(--u) * 520); height: calc(var(--u) * 900); }
 }
 
 /* ---------- Tela "Capítulo N" (mesmo azul da abertura) ---------- */
