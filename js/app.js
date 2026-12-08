@@ -279,7 +279,7 @@
         if (i === stars - 1) Sound.applause(stars);   // som de vitória quando acende a última estrela
       }, 450 + i * 750);
     }
-    setCoach(stars >= 3 ? "happy" : "idle", stars >= 3 ? "Você conseguiu! 😺" : "Vamos tentar de novo? 😸");
+    setCoach(stars >= 3 ? "happy" : "idle", stars >= 3 ? "Você conseguiu! 🎉" : "Vamos tentar de novo? 💪");
     $("#go").disabled = false;
     $("#go").textContent = "↻ Cantar de novo";
   }

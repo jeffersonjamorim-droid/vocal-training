@@ -94,10 +94,10 @@
   .intro *, .intro { animation-duration: .01s !important; animation-delay: 0s !important; }
 }
 
-/* Celular em pé: logo centralizado embaixo e gato um pouco mais à esquerda */
+/* Celular em pé: logo centralizado embaixo e mascote um pouco mais à esquerda */
 @media (max-aspect-ratio: 4/5) {
-  .in-logo { left: calc(var(--u) * 435); top: calc(var(--u) * 1215); --lx: 0px; --ly: calc(var(--u) * -711); }
-  .in-cat { left: calc(var(--u) * 265); }
+  .in-logo { left: calc(var(--u) * 435); top: calc(var(--u) * 1300); --lx: 0px; --ly: calc(var(--u) * -796); }
+  .in-cat { left: calc(var(--u) * 330); top: calc(var(--u) * 560); height: calc(var(--u) * 720); }
 }
 
 /* ---------- Tela "Capítulo N" (mesmo azul da abertura) ---------- */
