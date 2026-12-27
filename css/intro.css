@@ -10,20 +10,20 @@
 }
 .intro.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
 .intro-stage {
-  --s: min(100vw, 100vh);
+  --s: min(84vw, 100vh);
   --u: calc(var(--s) / 1080);
   position: absolute; width: var(--s); height: var(--s);
-  left: calc(50% - var(--s) / 2); top: calc(50% - var(--s) / 2);   /* centraliza mesmo quando é maior que a tela */
+  left: calc(50% - var(--s) / 2 - var(--u) * 65); top: calc(50% - var(--s) / 2);   /* um pouco à esquerda: o Fígaro passa da borda direita do palco para o título não cobrir o olho */
 }
-@supports (height: 100dvh) { .intro-stage { --s: min(100vw, 100dvh); } }
+@supports (height: 100dvh) { .intro-stage { --s: min(84vw, 100dvh); } }
 /* Celular em pé: palco um pouco maior que a largura (só sobra espaço vazio nas laterais da arte) */
-@media (max-aspect-ratio: 4/5) { .intro-stage { --s: min(106vw, 100vh); } }
+@media (max-aspect-ratio: 4/5) { .intro-stage { --s: min(106vw, 100vh); left: calc(50% - var(--s) / 2); } }
 .intro-stage > * { position: absolute; }
 
 /* Logo: posição final embaixo; a animação começa no centro, maior */
 .in-logo {
   width: calc(var(--u) * 210); left: calc(var(--u) * 220); top: calc(var(--u) * 893);
-  --lx: calc(var(--u) * 215); --ly: calc(var(--u) * -390);   /* distância até o centro do palco */
+  --lx: calc(var(--u) * 280); --ly: calc(var(--u) * -390);   /* distância até o centro do palco */
   animation: in-logo 2.7s cubic-bezier(.45,0,.2,1) .25s both;
 }
 @keyframes in-logo {
@@ -35,13 +35,13 @@
 }
 
 .in-blob {
-  left: calc(var(--u) * 640); top: calc(var(--u) * 186);
+  left: calc(var(--u) * 770); top: calc(var(--u) * 186);
   width: calc(var(--u) * 440); height: calc(var(--u) * 820);
   transform-origin: 70% 60%;
   animation: in-pop .7s cubic-bezier(.2,1.5,.4,1) 2.85s both;
 }
 .in-cat {
-  left: calc(var(--u) * 430); top: calc(var(--u) * 120);
+  left: calc(var(--u) * 560); top: calc(var(--u) * 120);
   width: calc(var(--u) * 700); height: calc(var(--u) * 940); object-fit: contain; object-position: bottom;
   animation: in-cat .9s cubic-bezier(.2,1.3,.4,1) 3.1s both;
 }
@@ -97,6 +97,7 @@
 /* Celular em pé: logo centralizado embaixo e mascote um pouco mais à esquerda */
 @media (max-aspect-ratio: 4/5) {
   .in-logo { left: calc(var(--u) * 435); top: calc(var(--u) * 1450); --lx: 0px; --ly: calc(var(--u) * -946); }
+  .in-blob { left: calc(var(--u) * 640); }
   .in-cat { left: calc(var(--u) * 300); top: calc(var(--u) * 520); height: calc(var(--u) * 900); }
 }
 
