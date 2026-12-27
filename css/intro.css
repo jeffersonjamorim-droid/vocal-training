@@ -101,6 +101,13 @@
   .in-cat { left: calc(var(--u) * 300); top: calc(var(--u) * 520); height: calc(var(--u) * 900); }
 }
 
+/* Tablet em pé, ou celular com a barra do navegador: a tela é mais curta, então a arte encolhe e sobe para caber inteira (Fígaro e logo) */
+@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 4/5) {
+  .intro-stage { --s: min(106vw, 73vh); top: calc(50% - var(--u) * 835); }
+  .in-logo { --ly: calc(var(--u) * -651); }
+  .in-blob { left: auto; right: calc(var(--s) / 2 - 50vw); }
+}
+
 /* ---------- Tela "Capítulo N" (mesmo azul da abertura) ---------- */
 .chap-intro {
   position: fixed; inset: 0; z-index: 40; cursor: pointer;
