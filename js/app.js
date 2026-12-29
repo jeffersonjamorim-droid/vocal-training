@@ -214,7 +214,7 @@
     cur.tl = buildTimeline(it.notes, t0 + LEAD);
     cur.samples = [];
     cur.running = true;
-    for (const n of cur.tl.notes) if (n.seg === "listen") Sound.piano(n.midi, n.start, NOTE_LEN);
+    for (const n of cur.tl.notes) if (n.seg === "listen") Sound.piano(n.midi, n.start, NOTE_LEN, true);
     go.textContent = "…";
     setCoach("listen", "👂 <b>Ouça</b> o piano…");
     loop();

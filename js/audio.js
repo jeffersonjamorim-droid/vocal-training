@@ -1,6 +1,6 @@
 // Som: piano sintetizado, aplausos (5 plateias) e "plim" das estrelas — tudo gerado no navegador, sem arquivos.
 const Sound = (() => {
-  let ctx, master, noiseBuf;
+  let ctx, master, forte, noiseBuf;
 
   function ac() {
     if (!ctx) {
@@ -10,15 +10,30 @@ const Sound = (() => {
       const comp = ctx.createDynamicsCompressor();
       master.connect(comp);
       comp.connect(ctx.destination);
+      forte = saidaForte(ctx);
     }
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
   }
 
+  // Saída das notas de referência: o dobro do volume do resto (medido em RMS), com limitador e teto macio para não estourar.
+  const REFORCO = 2.2;
+  function saidaForte(c) {
+    const g = c.createGain(); g.gain.value = REFORCO;
+    const lim = c.createDynamicsCompressor();
+    lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 4; lim.attack.value = 0.002; lim.release.value = 0.12;
+    const meio = c.createGain(); meio.gain.value = 0.5;          // a curva abaixo devolve o dobro
+    const teto = c.createWaveShaper(), k = new Float32Array(4097);
+    for (let i = 0; i < k.length; i++) { const x = i / 2048 - 1, a = Math.abs(x) * 2; k[i] = Math.sign(x) * (a < 0.7 ? a : 0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); }
+    teto.curve = k;
+    g.connect(lim); lim.connect(meio); meio.connect(teto); teto.connect(c.destination);
+    return g;
+  }
+
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 
   // Piano: parciais harmônicos com ataque rápido e decaimento; parciais agudos somem antes.
-  function piano(midi, when, dur) {
+  function piano(midi, when, dur, referencia) {
     const c = ac();
     const f = hz(midi);
     const out = c.createGain();
@@ -27,7 +42,7 @@ const Sound = (() => {
     lp.type = "lowpass";
     lp.frequency.value = Math.min(9000, f * 9);
     out.connect(lp);
-    lp.connect(master);
+    lp.connect(referencia ? forte : master);
     const partials = [[1, 1], [2, 0.5], [3, 0.25], [4, 0.14], [5, 0.07], [6, 0.035]];
     for (const [h, a] of partials) {
       const o = c.createOscillator();
