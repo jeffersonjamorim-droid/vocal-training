@@ -16,12 +16,12 @@ const Sound = (() => {
     return ctx;
   }
 
-  // Saída das notas de referência: o dobro do volume do resto (medido em RMS), com limitador e teto macio para não estourar.
-  const REFORCO = 2.2;
+  // Saída das notas de referência: bem mais forte que o resto, com limitador e teto macio para não estourar.
+  const REFORCO = 6;
   function saidaForte(c) {
     const g = c.createGain(); g.gain.value = REFORCO;
     const lim = c.createDynamicsCompressor();
-    lim.threshold.value = -9; lim.knee.value = 6; lim.ratio.value = 4; lim.attack.value = 0.002; lim.release.value = 0.12;
+    lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = 0.002; lim.release.value = 0.12;
     const meio = c.createGain(); meio.gain.value = 0.5;          // a curva abaixo devolve o dobro
     const teto = c.createWaveShaper(), k = new Float32Array(4097);
     for (let i = 0; i < k.length; i++) { const x = i / 2048 - 1, a = Math.abs(x) * 2; k[i] = Math.sign(x) * (a < 0.7 ? a : 0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); }
@@ -32,29 +32,35 @@ const Sound = (() => {
 
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 
+  // Nas notas de referência os harmônicos são mais fortes e o som se sustenta mais: o alto-falante do celular
+  // quase não reproduz o grave (Dó4 = 262 Hz), então é por eles que a nota aparece.
+  const NORMAL = { parciais: [[1, 1], [2, 0.5], [3, 0.25], [4, 0.14], [5, 0.07], [6, 0.035]], sustenta: 0.3, cai: 0.35, brilho: 9 };
+  const REFERENCIA = { parciais: [[1, 0.75], [2, 0.9], [3, 0.8], [4, 0.6], [5, 0.42], [6, 0.28], [7, 0.16], [8, 0.1]], sustenta: 0.8, cai: 0.8, brilho: 18 };
+
   // Piano: parciais harmônicos com ataque rápido e decaimento; parciais agudos somem antes.
   function piano(midi, when, dur, referencia) {
     const c = ac();
-    const f = hz(midi);
+    const f = hz(midi), tom = referencia ? REFERENCIA : NORMAL;
     const out = c.createGain();
     out.gain.value = 0.32;
     const lp = c.createBiquadFilter();
     lp.type = "lowpass";
-    lp.frequency.value = Math.min(9000, f * 9);
+    lp.frequency.value = Math.min(9000, f * tom.brilho);
     out.connect(lp);
     lp.connect(referencia ? forte : master);
-    const partials = [[1, 1], [2, 0.5], [3, 0.25], [4, 0.14], [5, 0.07], [6, 0.035]];
-    for (const [h, a] of partials) {
+    for (const [h, a] of tom.parciais) {
       const o = c.createOscillator();
-      o.frequency.value = f * h * (1 + 0.0003 * h * h); // leve inarmonicidade de corda
+      o.frequency.value = f * h * (referencia ? 1 : 1 + 0.0003 * h * h); // leve inarmonicidade de corda (não na referência)
+      // na referência cada harmônico entra um tiquinho depois (fases de Schroeder): os picos não se somam e cabe mais volume
+      const atraso = referencia ? ((h * (h - 1) / 16) % 1) / (f * h) : 0;
       const g = c.createGain();
       g.gain.setValueAtTime(0, when);
       g.gain.linearRampToValueAtTime(a, when + 0.006);
-      g.gain.setTargetAtTime(a * 0.3, when + 0.006, 0.35 / h);
+      g.gain.setTargetAtTime(a * tom.sustenta, when + 0.006, tom.cai / h);
       g.gain.setTargetAtTime(0, when + dur, 0.09);
       o.connect(g);
       g.connect(out);
-      o.start(when);
+      o.start(when + atraso);
       o.stop(when + dur + 0.6);
     }
   }
